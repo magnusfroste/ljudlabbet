@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Ljudlabbet – tonhöjd, ljudstyrka och ljudvågen, fysik åk 7–9</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ljudlabbet i fysik åk 7–9: ställ in en ton som en vibrerande källa och jämför vågen med målet. Träna tonhöjd (frekvens i hertz) och ljudstyrka (amplitud). Frågan läses upp.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Ljudlabbet</h1>
+    <p class="starttext">Ljud uppstår när något svänger. En snabb svängning ger en ljus ton och en stor svängning ger ett starkt ljud. Ställ in din ton så att vågen liknar målets: ändra tonhöjden och ljudstyrkan och tryck Kolla. Rätt svar ger en stjärna. Fel svar kostar inget – prova igen, och efter två försök pulserar rätt pil.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 7–9, fysik. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, fysik åk 7–9:</strong> ”Hur ljud uppstår, breder ut sig och kan registreras på olika sätt.” (FY.7-9.1.7)</p>
+      <p>Appen tränar sambandet mellan en ljudvåg och det du hör. En vibrerande källa ritas i kod och eleven ställer in tonen med två rattar medan vågen ritas om live: nivå 1 tränar tonhöjden (frekvens, hertz), nivå 2 ljudstyrkan (amplitud) och nivå 3 båda samtidigt. En mikrofon och ett oscilloskop visas som sätt att registrera ljudet. Frågan skrivs och läses upp, så appen fungerar med ljudet avstängt.</p>
+      <p>Fakta: ljud som svängning i en källa som breder ut sig genom luft eller annat medium och kan registreras med mikrofon eller oscilloskop – enligt läroböckernas ljudlära för åk 7–9. Källor för kunskapskravet: Skolverket, Lgr22. Inga konton, ingen reklam, inga länkar ut, inga uppgifter om barn.</p>
+    </div>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">Nivå 1</button>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <p id="fragText" aria-live="polite"></p>
+  <div id="scen" aria-label="Högtalare och ljudvåg"></div>
+  <div id="kontroller" aria-label="Rattar för tonen">
+    <div class="ratt" data-axel="frekvens" id="rattFrekvens">
+      <button class="ner" type="button" aria-label="Lägre tonhöjd">▼</button>
+      <span class="rattnamn">Tonhöjd</span>
+      <button class="upp" type="button" aria-label="Högre tonhöjd">▲</button>
+    </div>
+    <div class="ratt" data-axel="styrka" id="rattStyrka">
+      <button class="ner" type="button" aria-label="Svagare ljud">▼</button>
+      <span class="rattnamn">Ljudstyrka</span>
+      <button class="upp" type="button" aria-label="Starkare ljud">▲</button>
+    </div>
+  </div>
+  <p id="svarText" aria-live="polite"></p>
+  <div id="nastarad">
+    <button id="kolla" type="button">Kolla</button>
+    <button id="nasta" type="button" hidden>Nästa</button>
+  </div>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <div id="rutaSiffra"></div>
+    <button id="rutaKnapp" type="button" aria-label="Nästa nivå">↻</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
